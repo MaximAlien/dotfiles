@@ -10,8 +10,8 @@ defaults write com.apple.dock show-process-indicators -bool true
 # Minimize currently running applications to their icons
 defaults write com.apple.dock minimize-to-application -bool true
 
-# Set the icon size of Dock items to 28 pixels
-defaults write com.apple.dock tilesize -int 28
+# Set the icon size of Dock items to 25 pixels
+defaults write com.apple.dock tilesize -int 25
 
 # Lock screen when using bottom left hot corner
 defaults write com.apple.dock wvous-bl-corner -int 13
@@ -76,8 +76,27 @@ ${PLIST_BUDDY} -c "Set :DesktopViewSettings:IconViewSettings:iconSize ${ICON_SIZ
 ${PLIST_BUDDY} -c "Set :FK_StandardViewSettings:IconViewSettings:iconSize ${ICON_SIZE}" ${FINDER_PLIST_PATH}
 ${PLIST_BUDDY} -c "Set :StandardViewSettings:IconViewSettings:iconSize ${ICON_SIZE}" ${FINDER_PLIST_PATH}
 
+# Xcode
 # Show dots in editor
 defaults write com.apple.dt.Xcode DVTTextShowInvisibleCharacters 1
+
+# Do not wrap lines
+defaults write com.apple.dt.Xcode DVTTextEditorWrapsLines 0
+
+# Always show minimap
+defaults write com.apple.dt.Xcode DVTTextShowMinimap 1
+
+# Always show authors
+defaults write com.apple.dt.Xcode DVTTextShowAuthors 1
+
+# Show vertical page guide
+defaults write com.apple.dt.Xcode DVTTextShowPageGuide 1
+
+# Set vertical page guide limit to 100 characters
+defaults write com.apple.dt.Xcode DVTTextPageGuideLocation -int 100
+
+# Show code folding sidebar
+defaults write com.apple.dt.Xcode DVTTextShowFoldingSidebar 1
 
 killall Finder
 
